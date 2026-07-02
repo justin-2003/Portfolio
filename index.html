@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Justin Sam — Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EEF0EC;
+    --paper-dim: #E3E6DF;
+    --ink: #191A17;
+    --ink-soft: #4B4E47;
+    --pine: #A8461F;
+    --pine-bright: #D9723F;
+    --mustard: #C68A2E;
+    --line: #C9CCC3;
+    --radius: 3px;
+    --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+ 
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+ 
+  a { color: inherit; }
+ 
+  ::selection { background: var(--pine); color: var(--paper); }
+ 
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+ 
+  /* ---------- NAV ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(238, 240, 236, 0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 18px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--pine-bright); }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    transition: color 0.15s;
+  }
+  nav a:hover, nav a:focus-visible { color: var(--pine); }
+ 
+  @media (max-width: 560px) {
+    nav ul { gap: 16px; font-size: 12px; }
+  }
+ 
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: 90px 0 60px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--pine);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    max-width: 14ch;
+  }
+  .hero p.lede {
+    margin-top: 22px;
+    max-width: 52ch;
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+  }
+  .hero-actions {
+    margin-top: 32px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: 11px 20px;
+    border-radius: var(--radius);
+    font-family: var(--mono);
+    font-size: 13px;
+    text-decoration: none;
+    transition: transform 0.15s, background 0.15s;
+    border: 1px solid var(--ink);
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-fill { background: var(--ink); color: var(--paper); }
+  .btn-fill:hover { background: var(--pine); border-color: var(--pine); }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn-ghost:hover { background: var(--paper-dim); }
+ 
+  /* ---------- BUILD LOG (signature element) ---------- */
+  .buildlog {
+    margin-top: 54px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+    overflow: hidden;
+  }
+  .buildlog-head {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+  }
+  .buildlog-head .dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--pine-bright);
+    margin-right: 7px;
+  }
+  .log-row {
+    display: grid;
+    grid-template-columns: 96px 1fr auto;
+    gap: 14px;
+    padding: 11px 16px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    border-bottom: 1px solid var(--paper-dim);
+    align-items: baseline;
+  }
+  .log-row:last-child { border-bottom: none; }
+  .log-row .date { color: var(--ink-soft); }
+  .log-row .tag {
+    color: var(--mustard);
+    justify-self: end;
+    font-size: 11px;
+  }
+  @media (max-width: 560px) {
+    .log-row { grid-template-columns: 70px 1fr; }
+    .log-row .tag { display: none; }
+  }
+ 
+  /* ---------- SECTION SHELL ---------- */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--pine);
+  }
+  h2 {
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+ 
+  /* ---------- PROJECTS ---------- */
+  .project {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 28px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--paper-dim);
+  }
+  .project:last-child { border-bottom: none; }
+  .project-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .project h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .project p { color: var(--ink-soft); font-size: 0.97rem; margin-bottom: 12px; }
+  .stack-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .stack-tags span {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--ink-soft);
+  }
+  .project-link {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    text-decoration: none;
+    color: var(--pine);
+    border-bottom: 1px solid var(--pine-bright);
+  }
+  @media (max-width: 640px) {
+    .project { grid-template-columns: 1fr; gap: 10px; }
+  }
+ 
+  /* ---------- ABOUT / STACK ---------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+  }
+  .about-grid p { color: var(--ink-soft); margin-bottom: 14px; }
+  .stack-list {
+    font-family: var(--mono);
+    font-size: 13px;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .stack-list li {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dashed var(--line);
+    padding-bottom: 6px;
+  }
+  .stack-list span.level { color: var(--pine); }
+  @media (max-width: 640px) {
+    .about-grid { grid-template-columns: 1fr; }
+  }
+ 
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer {
+    padding: 60px 0 50px;
+    border-top: 1px solid var(--line);
+  }
+  footer h2 { margin-bottom: 14px; }
+  footer p { color: var(--ink-soft); max-width: 46ch; margin-bottom: 26px; }
+  .contact-row {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .copy-email {
+    font-family: var(--mono);
+    background: none;
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 11px 18px;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--ink);
+    transition: background 0.15s, color 0.15s;
+  }
+  .copy-email:hover { background: var(--ink); color: var(--paper); }
+  .social a {
+    font-family: var(--mono);
+    font-size: 13px;
+    text-decoration: none;
+    color: var(--ink-soft);
+    margin-right: 16px;
+  }
+  .social a:hover { color: var(--pine); }
+  .foot-note {
+    margin-top: 40px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-soft);
+  }
+ 
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+ 
+  /* ---------- SCROLL REVEAL ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+ 
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--pine);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+ 
+<header>
+  <nav>
+    <div class="logo">justin<span>.</span>sam</div>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+ 
+<main class="wrap">
+ 
+  <!-- ============ HERO ============ -->
+  <section class="hero" style="border-top:none; padding-top:60px;">
+    <div class="eyebrow">Software Developer — Full-Stack</div>
+    <h1>I build full-stack apps that ship and stay maintained.</h1>
+    <p class="lede">
+      I'm Justin, a full-stack developer and recent Computer Science
+      grad based in the New York area. I work across React, Node, and
+      relational and NoSQL databases — and I like shipping real products,
+      then keeping them running. Currently freelancing at MintParkway.
+    </p>
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-fill">See the work</a>
+      <a href="https://github.com/justin-2003" class="btn btn-ghost">GitHub</a>
+    </div>
+ 
+    <!-- Signature element: build log -->
+    <div class="buildlog">
+      <div class="buildlog-head">
+        <span><span class="dot"></span>build log</span>
+        <span>recent activity</span>
+      </div>
+      <div class="log-row">
+        <span class="date">2025 — now</span>
+        <span>Building &amp; maintaining a live React marketing site for MintParkway</span>
+        <span class="tag">freelance</span>
+      </div>
+      <div class="log-row">
+        <span class="date">2026</span>
+        <span>Completed Anthropic's Claude API, MCP &amp; Claude Code courses</span>
+        <span class="tag">cert</span>
+      </div>
+      <div class="log-row">
+        <span class="date">May 2025</span>
+        <span>Graduated B.S. Computer Science, SUNY Farmingdale (3.5 GPA)</span>
+        <span class="tag">edu</span>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ============ WORK ============ -->
+  <section id="work">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>Selected work</h2>
+    </div>
+ 
+    <div class="project reveal">
+      <div class="project-meta">Dec 2024<br>Full-stack / Coursework</div>
+      <div>
+        <h3>Nutrition Tracking App</h3>
+        <p>
+          A full-stack app deployed to a live URL that lets users log meals,
+          track macronutrients, and manage fitness goals. I designed a RESTful
+          API backed by MongoDB and secured every user session with JWT +
+          Bcrypt auth — no security incidents in production. Earned an A in the course.
+        </p>
+        <div class="stack-tags"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>REST API</span></div>
+        <a href="https://github.com/justin-2003" class="project-link">View on GitHub →</a>
+      </div>
+    </div>
+ 
+    <div class="project reveal">
+      <div class="project-meta">2025 — Present<br>Freelance</div>
+      <div>
+        <h3>MintParkway Marketing Site</h3>
+        <p>
+          A responsive marketing site for an IT services business, built in
+          React/HTML/CSS and live in production. I own it end to end — layout,
+          content, and responsive-design updates across devices — iterating on
+          the live site on an ongoing basis.
+        </p>
+        <div class="stack-tags"><span>React</span><span>HTML</span><span>CSS</span></div>
+        <a href="https://mintparkway.com" class="project-link">Visit live site →</a>
+      </div>
+    </div>
+ 
+    <div class="project reveal">
+      <div class="project-meta">Dec 2023<br>Team project (4 people)</div>
+      <div>
+        <h3>E-Commerce Review App</h3>
+        <p>
+          A full desktop e-commerce app in Java and JavaFX, built with a
+          4-person team. It featured separate buyer and seller dashboards with
+          distinct roles and authentication, plus end-to-end commerce — product
+          listings, shopping cart, and order management.
+        </p>
+        <div class="stack-tags"><span>Java</span><span>JavaFX</span><span>Firebase</span></div>
+        <a href="https://github.com/justin-2003" class="project-link">View on GitHub →</a>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>About &amp; stack</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div>
+        <p>
+          I graduated from SUNY Farmingdale's Pasternack School of Engineering
+          Technology in May 2025 with a B.S. in Computer Science and a 3.5 GPA,
+          earning President's List and Dean's List honors along the way.
+        </p>
+        <p>
+          Outside of coursework, I've spent years as an A/V and IT volunteer at
+          Salem Assembly of God — managing network infrastructure, keeping live
+          broadcasts running under pressure, and training new members on the
+          systems. That mix of building software and keeping real systems online
+          is what I enjoy most: shipping something, then owning it.
+        </p>
+      </div>
+      <ul class="stack-list">
+        <li>JavaScript / React <span class="level">daily</span></li>
+        <li>Node.js / Express <span class="level">daily</span></li>
+        <li>Java <span class="level">comfortable</span></li>
+        <li>Python <span class="level">comfortable</span></li>
+        <li>SQL / PostgreSQL / MySQL <span class="level">comfortable</span></li>
+        <li>MongoDB / Firebase <span class="level">comfortable</span></li>
+        <li>C# <span class="level">familiar</span></li>
+        <li>Docker / CI/CD <span class="level">familiar</span></li>
+      </ul>
+    </div>
+  </section>
+ 
+  <!-- ============ CONTACT ============ -->
+  <footer id="contact">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Get in touch</h2>
+    </div>
+    <p>
+      Open to full-stack and software developer roles, and freelance
+      projects. The fastest way to reach me is email or LinkedIn.
+    </p>
+    <div class="contact-row">
+      <button class="copy-email" id="copyBtn" data-email="justinsam02544@gmail.com">
+        justinsam02544@gmail.com — click to copy
+      </button>
+      <div class="social">
+        <a href="https://github.com/justin-2003">GitHub</a>
+        <a href="https://www.linkedin.com/in/justin-sam03">LinkedIn</a>
+      </div>
+    </div>
+    <div class="foot-note">© 2026 Justin Sam</div>
+  </footer>
+ 
+</main>
+ 
+<script>
+  const copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', () => {
+    const email = copyBtn.dataset.email;
+    navigator.clipboard.writeText(email).then(() => {
+      const original = copyBtn.textContent;
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(() => { copyBtn.textContent = original; }, 1800);
+    });
+  });
+ 
+  // Scroll reveal — fade elements in as they enter the viewport
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach((el) => observer.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('visible'));
+  }
+</script>
+ 
+</body>
+</html>
